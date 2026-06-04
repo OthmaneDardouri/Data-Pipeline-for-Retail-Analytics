@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build: .
+    container_name: retail-analytics-pipeline
+    volumes:
+      - ./data:/app/data
+      - ./retail_analytics.db:/app/retail_analytics.db
+    environment:
+      - DATABASE_PATH=/app/retail_analytics.db
+      - LOG_LEVEL=INFO
+    networks:
+      - pipeline-network
+
+networks:
+  pipeline-network:
+    driver: bridge
